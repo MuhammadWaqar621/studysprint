@@ -14,6 +14,11 @@ export function getSupabase(): SupabaseClient {
     throw new Error('Missing SUPABASE_URL or SUPABASE_SECRET_KEY');
   }
 
-  client = createClient(url, secretKey, { auth: { persistSession: false } });
+  client = createClient(url, secretKey, {
+    auth: { persistSession: false },
+    // Next.js 14 caches fetch() in its Data Cache. Without no-store the study
+    // page kept serving an old card list (missing new cards and box changes).
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+  });
   return client;
 }
