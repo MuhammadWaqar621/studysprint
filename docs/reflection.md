@@ -19,6 +19,8 @@ The goal was a small app that's tested, committed, and live - better than a big 
 
 The first Vercel deploy failed: the Supabase client threw "Missing Supabase environment variables" at import time, so `npm run build` crashed while collecting page data. Running `npm run build` locally also showed the home page marked `○ (Static)`, meaning the deck list would have been frozen at build time and new decks would never appear. The fix was a lazy `getSupabase()` plus `export const dynamic = 'force-dynamic'`. A review of the diff also caught that validation errors were only sent to `console.error`, so the user never saw "Front is required". The new `app/actions.test.ts` tests lock that behaviour in, and the test for `getNextBox(5, true)` guards the box-5 cap.
 
+A final end-to-end check on the live URL caught one more bug: after adding two cards, the study page still said "No cards to study". The cards were in the database, but Next.js 14 had cached the Supabase `fetch` in its Data Cache, so the study page served the old empty list. The fix was to send every Supabase request with `cache: 'no-store'`, and `lib/supabase.test.ts` now checks that.
+
 ## 4. What's the difference between your CLAUDE.md rules and a skill like tdd?
 
 **CLAUDE.md** contains project-specific rules and context that Claude should always follow for this codebase - like the tech stack (Next.js, Supabase), validation rules (max 200 chars), and security requirements (server-only secret keys). It's the "constitution" of the project.
