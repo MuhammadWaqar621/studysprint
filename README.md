@@ -84,3 +84,7 @@ docs/           PRD, tickets, database schema, reflection
 ## Deployment
 
 The app is deployed on Vercel. `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set in **Vercel → Project → Settings → Environment Variables**. They are not stored in the repo.
+
+## Author
+
+Developed by **Muhammad Waqar** ([GitHub](https://github.com/MuhammadWaqar621)).
