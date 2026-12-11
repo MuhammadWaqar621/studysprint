@@ -17,7 +17,7 @@ The goal was a small app that's tested, committed, and live - better than a big 
 
 ## 3. Name one bug or mistake that a test or git diff caught (or would have caught).
 
-The `getNextBox` function initially had a bug where a card in box 5 with a correct answer would try to move to box 6. The test `getNextBox(5, true) returns 5` caught this during development. The fix was using `Math.min(currentBox + 1, 5)` to cap the maximum box at 5. Without tests, this edge case could have caused database constraint violations in production.
+The first Vercel deploy failed: the Supabase client threw "Missing Supabase environment variables" at import time, so `npm run build` crashed while collecting page data. Running `npm run build` locally also showed the home page marked `○ (Static)`, meaning the deck list would have been frozen at build time and new decks would never appear. The fix was a lazy `getSupabase()` plus `export const dynamic = 'force-dynamic'`. A review of the diff also caught that validation errors were only sent to `console.error`, so the user never saw "Front is required". The new `app/actions.test.ts` tests lock that behaviour in, and the test for `getNextBox(5, true)` guards the box-5 cap.
 
 ## 4. What's the difference between your CLAUDE.md rules and a skill like tdd?
 
